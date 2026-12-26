@@ -311,21 +311,145 @@ code {
   margin: 0 0 1rem;
 }
 
-/* Essay list on the home page */
+.home-section + .home-section {
+  margin-top: 2.75rem;
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading-row .section-label {
+  margin-bottom: 0;
+}
+
+.section-more {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.section-more:hover {
+  color: var(--text);
+}
+
+/* Category filter tabs on the Writing and Reading pages */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 1.75rem;
+}
+
+.filter-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.28rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.22s ease, background-color 0.22s ease,
+    border-color 0.22s ease, transform 0.15s ease;
+}
+
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.filter-btn:active {
+  transform: scale(0.96);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+/* Essay list on the home & writing pages */
 .essay-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.essay-item {
+.essay-item,
+.reading-item {
   padding: 0.9rem 0;
   border-bottom: 1px solid var(--border);
-  transition: border-color 0.35s ease;
+  transition: opacity 0.28s ease, transform 0.28s ease, border-color 0.35s ease;
 }
 
-.essay-item:first-child {
+.essay-item.is-hidden,
+.reading-item.is-hidden {
+  display: none;
+}
+
+.essay-item.is-entering,
+.reading-item.is-entering {
+  animation: fade-in 0.32s ease both;
+}
+
+.essay-item:first-child,
+.reading-item:first-child {
   border-top: 1px solid var(--border);
+}
+
+.reading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.25rem;
+}
+
+.reading-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+}
+
+.reading-author {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.essay-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.essay-category {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.12rem 0.48rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Poem typography — preserves stanzas and line breaks naturally */
+.poem-body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  white-space: pre-line;
+  margin: 0 0 2rem;
 }
 
 .essay-link {
@@ -454,7 +578,8 @@ code {
     padding: 0.25rem 0;
   }
 
-  .essay-link {
+  .essay-link,
+  .reading-row {
     flex-direction: column;
     gap: 0.15rem;
   }

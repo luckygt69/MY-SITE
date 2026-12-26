@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading — Lakshya Gupta</title>
+  <meta name="description" content="Books Lakshya Gupta is reading, has finished, and plans to read.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="site-title" href="index.html">Lakshya Gupta</a>
+      <nav class="site-nav">
+        <a href="writing.html">Writing</a>
+        <a href="reading.html" aria-current="page">Reading</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Reading</h1>
+      <p>
+        Books I'm currently reading, ones I've finished, and a few I plan to
+        read.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter books by status">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="reading-now" aria-pressed="false">Reading Now</button>
+        <button class="filter-btn" type="button" data-filter="finished" aria-pressed="false">Finished</button>
+        <button class="filter-btn" type="button" data-filter="want-to-read" aria-pressed="false">Want to Read</button>
+      </div>
+
+      <section aria-label="Book list">
+        <ul class="essay-list">
+          <li class="reading-item" data-category="reading-now">
+            <div class="reading-row">
+              <span class="reading-heading">
+                <span class="essay-title">A History of Western Philosophy: From the Pre-Socratics to Postmodernism</span>
+                <span class="reading-author">by C. Stephen Evans</span>
+              </span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Reading Now</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="reading-item" data-category="finished">
+            <div class="reading-row">
+              <span class="reading-heading">
+                <span class="essay-title">The Metamorphosis and Other Stories</span>
+                <span class="reading-author">by Franz Kafka</span>
+              </span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Finished</span>
+              </span>
+            </div>
+            <p class="essay-summary">
+              Schocken Kafka Library edition.
+            </p>
+          </li>
+
+          <li class="reading-item" data-category="finished">
+            <div class="reading-row">
+              <span class="reading-heading">
+                <span class="essay-title">Soliloquies</span>
+                <span class="reading-author">by Saint Augustine</span>
+              </span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Finished</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="reading-item" data-category="want-to-read">
+            <div class="reading-row">
+              <span class="reading-heading">
+                <span class="essay-title">The Last Days of Socrates</span>
+                <span class="reading-author">by Plato</span>
+              </span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Want to Read</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="reading-item" data-category="want-to-read">
+            <div class="reading-row">
+              <span class="reading-heading">
+                <span class="essay-title">Meditations</span>
+                <span class="reading-author">by Marcus Aurelius</span>
+              </span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Want to Read</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="reading-item" data-category="want-to-read">
+            <div class="reading-row">
+              <span class="reading-heading">
+                <span class="essay-title">The Stranger</span>
+                <span class="reading-author">by Albert Camus</span>
+              </span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Want to Read</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="reading-item" data-category="want-to-read">
+            <div class="reading-row">
+              <span class="reading-heading">
+                <span class="essay-title">Notes from Underground</span>
+                <span class="reading-author">by Fyodor Dostoevsky</span>
+              </span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Want to Read</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="reading-item" data-category="want-to-read">
+            <div class="reading-row">
+              <span class="reading-heading">
+                <span class="essay-title">The Problems of Philosophy</span>
+                <span class="reading-author">by Bertrand Russell</span>
+              </span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Want to Read</span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Lakshya Gupta</span>
+      <nav class="footer-links" aria-label="Social links">
+        <a href="https://x.com/vasegonahuiya" target="_blank" rel="noopener noreferrer">X / Twitter</a>
+        <a href="mailto:luckygt69@gmail.com">Email</a>
+        <!-- Uncomment when you launch YouTube:
+        <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer">YouTube</a>
+        -->
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

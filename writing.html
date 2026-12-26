@@ -13,8 +13,8 @@
     <header class="site-header">
       <a class="site-title" href="index.html">Lakshya Gupta</a>
       <nav class="site-nav">
-        <a href="about.html">About</a>
         <a href="writing.html" aria-current="page">Writing</a>
+        <a href="reading.html">Reading</a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme"></button>
       </nav>
     </header>
@@ -22,15 +22,26 @@
     <main>
       <h1>Writing</h1>
       <p>
-        Essays, ideas, and notes I'm thinking through over time.
+        Short stories, poems, and philosophical notes — organized here as I
+        write more.
       </p>
 
-      <section aria-label="Essay list">
+      <div class="filter-bar" role="group" aria-label="Filter writing by category">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="short-story" aria-pressed="false">Short Stories</button>
+        <button class="filter-btn" type="button" data-filter="poem" aria-pressed="false">Poems</button>
+        <button class="filter-btn" type="button" data-filter="philosophy" aria-pressed="false">Philosophy</button>
+      </div>
+
+      <section aria-label="Writing list">
         <ul class="essay-list">
-          <li class="essay-item">
+          <li class="essay-item" data-category="philosophy">
             <a class="essay-link" href="essays/hello-world.html">
               <span class="essay-title">Starting to Write in Public</span>
-              <span class="essay-date">Dec 2026</span>
+              <span class="essay-item-meta">
+                <span class="essay-category">Philosophy</span>
+                <span class="essay-date">Dec 2026</span>
+              </span>
             </a>
             <p class="essay-summary">
               A short placeholder note explaining why I built this site and what I hope to write about.
