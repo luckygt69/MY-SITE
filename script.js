@@ -23,16 +23,46 @@
       : "light";
   }
 
-  function updateButtonLabel(button) {
+  // One shared SVG whose center circle, mask cutout, and rays morph smoothly
+  // between a sun (light mode) and a crescent moon (dark mode) via CSS.
+  var MORPH_ICON =
+    '<svg class="sun-moon-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">' +
+    '<defs>' +
+    '<mask id="moon-mask">' +
+    '<rect x="0" y="0" width="24" height="24" fill="white"/>' +
+    '<circle class="moon-cutout" cx="26" cy="5" r="7.5" fill="black"/>' +
+    '</mask>' +
+    '</defs>' +
+    '<circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#moon-mask)"/>' +
+    '<g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">' +
+    '<line x1="12" y1="2" x2="12" y2="4"/>' +
+    '<line x1="12" y1="20" x2="12" y2="22"/>' +
+    '<line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>' +
+    '<line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>' +
+    '<line x1="2" y1="12" x2="4" y2="12"/>' +
+    '<line x1="20" y1="12" x2="22" y2="12"/>' +
+    '<line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>' +
+    '<line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>' +
+    '</g>' +
+    '</svg>';
+
+  function updateButton(button) {
     if (!button) return;
-    button.textContent = getActiveTheme() === "dark" ? "Light" : "Dark";
+    var isDark = getActiveTheme() === "dark";
+    button.setAttribute("aria-checked", String(isDark));
+    var label = isDark ? "Switch to light mode" : "Switch to dark mode";
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     var button = document.getElementById("theme-toggle");
     if (!button) return;
 
-    updateButtonLabel(button);
+    button.setAttribute("role", "switch");
+    button.innerHTML =
+      '<span class="toggle-thumb" aria-hidden="true">' + MORPH_ICON + "</span>";
+    updateButton(button);
 
     button.addEventListener("click", function () {
       var next = getActiveTheme() === "dark" ? "light" : "dark";
@@ -40,7 +70,7 @@
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
-      updateButtonLabel(button);
+      updateButton(button);
     });
   });
 })();
