@@ -23,6 +23,50 @@
       : "light";
   }
 
+  var firstIcon = document.querySelector('link[rel="icon"]');
+  var iconHref = firstIcon ? firstIcon.getAttribute("href") || "" : "";
+  var iconPrefix = iconHref.indexOf("../") === 0 ? "../" : "";
+
+  function syncFavicon() {
+    var isDark = getActiveTheme() === "dark";
+    var targetHref =
+      iconPrefix + (isDark ? "favicon-dark.png" : "favicon-light.png");
+    var existing = document.querySelectorAll('link[rel="icon"]');
+    var active = document.getElementById("site-favicon");
+
+    existing.forEach(function (link) {
+      if (link !== active) {
+        link.parentNode.removeChild(link);
+      }
+    });
+
+    if (!active) {
+      active = document.createElement("link");
+      active.id = "site-favicon";
+      active.rel = "icon";
+      active.type = "image/png";
+      active.sizes = "256x256";
+      active.href = targetHref;
+      document.head.appendChild(active);
+    } else if (active.getAttribute("href") !== targetHref) {
+      active.href = targetHref;
+      document.head.appendChild(active);
+    }
+  }
+
+  syncFavicon();
+
+  var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  var onSystemThemeChange = function () {
+    syncFavicon();
+    updateButton(document.getElementById("theme-toggle"));
+  };
+  if (darkQuery.addEventListener) {
+    darkQuery.addEventListener("change", onSystemThemeChange);
+  } else if (darkQuery.addListener) {
+    darkQuery.addListener(onSystemThemeChange);
+  }
+
   // One shared SVG whose center circle, mask cutout, and rays morph smoothly
   // between a sun (light mode) and a crescent moon (dark mode) via CSS.
   var MORPH_ICON =
@@ -70,6 +114,7 @@
       try {
         localStorage.setItem("theme", next);
       } catch (e) {}
+      syncFavicon();
       updateButton(button);
     });
 
