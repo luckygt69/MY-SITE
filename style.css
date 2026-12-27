@@ -257,6 +257,34 @@ h2 {
   margin: 2.5rem 0 0.85rem;
 }
 
+article h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.35rem;
+  margin: 2.75rem 0 1.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.35s ease;
+}
+
+article h2::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--text-muted);
+  flex-shrink: 0;
+  transition: background-color 0.35s ease;
+}
+
+h3 {
+  font-size: 1.05rem;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 1.75rem 0 0.55rem;
+}
+
 p {
   margin: 0 0 1.25rem;
 }
