@@ -2,12 +2,12 @@
    Changing a color or font here updates every page automatically. */
 
 :root {
-  --bg: #faf8f4;
-  --text: #1a1917;
-  --text-muted: #66635c;
-  --border: #e5e0d7;
-  --hover-bg: #efebe3;
-  --accent: #1a1917;
+  --bg: #ece7de;
+  --text: #1c1915;
+  --text-muted: #5d574d;
+  --border: #d5cfc3;
+  --hover-bg: #e1dbd0;
+  --accent: #1c1915;
 
   --font-serif: "Charter", "Iowan Old Style", "Palatino Linotype", "Palatino", "Georgia", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -59,12 +59,42 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
+/* Subtle textured paper background and soft book-page vignette (light mode only) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image: url("paper-texture.jpg");
+  background-repeat: repeat;
+  background-size: 384px 384px;
+  box-shadow:
+    inset 0 0 clamp(40px, 6vw, 100px) rgba(68, 56, 40, 0.065),
+    inset 0 0 clamp(12px, 1.5vw, 24px) rgba(60, 48, 34, 0.035);
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::before {
+    opacity: 0;
+  }
+}
+
+:root[data-theme="dark"] body::before {
+  opacity: 0;
+}
+
 img {
   max-width: 100%;
   height: auto;
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   max-width: var(--measure);
   margin: 0 auto;
   padding: 3.5rem 0 5rem;
@@ -86,7 +116,9 @@ img {
   .container {
     animation: none;
   }
-  * {
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.01ms !important;
   }
 }
