@@ -122,6 +122,33 @@
     var filterButtons = document.querySelectorAll("[data-filter]");
     var filterItems = document.querySelectorAll("[data-category]");
     if (filterButtons.length && filterItems.length) {
+      function applyFilter(selected, animate) {
+        filterItems.forEach(function (item) {
+          var cat = item.getAttribute("data-category");
+          var show = selected === "all" || cat === selected;
+          if (show) {
+            item.classList.remove("is-hidden");
+            if (animate) {
+              // Restart the gentle fade-in animation
+              item.classList.remove("is-entering");
+              void item.offsetWidth;
+              item.classList.add("is-entering");
+            }
+          } else {
+            item.classList.add("is-hidden");
+            item.classList.remove("is-entering");
+          }
+        });
+      }
+
+      var initialActive = document.querySelector('[data-filter][aria-pressed="true"]');
+      if (initialActive) {
+        var initialSelected = initialActive.getAttribute("data-filter");
+        if (initialSelected !== "all") {
+          applyFilter(initialSelected, false);
+        }
+      }
+
       filterButtons.forEach(function (btn) {
         btn.addEventListener("click", function () {
           var selected = btn.getAttribute("data-filter");
@@ -130,20 +157,7 @@
             b.setAttribute("aria-pressed", String(b === btn));
           });
 
-          filterItems.forEach(function (item) {
-            var cat = item.getAttribute("data-category");
-            var show = selected === "all" || cat === selected;
-            if (show) {
-              item.classList.remove("is-hidden");
-              // Restart the gentle fade-in animation
-              item.classList.remove("is-entering");
-              void item.offsetWidth;
-              item.classList.add("is-entering");
-            } else {
-              item.classList.add("is-hidden");
-              item.classList.remove("is-entering");
-            }
-          });
+          applyFilter(selected, true);
         });
       });
     }
